@@ -6,6 +6,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-10-09
+
+### Added
+- Editable mail templates: `MailTemplateRegistry` (the catalogue the application and its packages fill while booting, with `MailTemplateDefinition` and `TemplateVariable`) and `MailTemplateManager` / the `MailTemplates` facade (`content()`, `source()`, `render()`, `preview()`, `save()`, `reset()`). Content is resolved layer by layer: the scope's own override, the global override, then the definition's default. A definition declared with `scopeOverridable: false` only has a global version. Globals `:app_name` and `:app_url` are always available, more can be declared with `MailTemplateRegistry::global()`.
+- `MailContent::toMailMessage()`: the content as a notification `MailMessage`. Body paragraphs and footer are escaped, then rendered from Markdown.
+- `TemplateSource` enum (`default`, `global`, `scope`).
+- `SettingsManager::own()` and `owns()`: read one scope without falling back to the global layer.
+- `mail_templates.type` configuration: the setting type overrides are stored with (`mail` by default).
+
 ## [1.0.4] - 2026-07-17
 
 ### Fixed

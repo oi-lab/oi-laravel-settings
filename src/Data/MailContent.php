@@ -2,6 +2,9 @@
 
 namespace OiLab\OiLaravelSettings\Data;
 
+use Illuminate\Notifications\Messages\MailMessage;
+use Illuminate\Support\HtmlString;
+use Illuminate\Support\Str;
 use Spatie\LaravelData\Attributes\MapInputName;
 use Spatie\LaravelData\Attributes\MapOutputName;
 use Spatie\LaravelData\Data;
@@ -57,5 +60,40 @@ class MailContent extends Data
             replyTo: $this->replyTo !== null ? strtr($this->replyTo, $replace) : null,
             attachments: $this->attachments,
         );
+    }
+
+    /**
+     * The content as a notification mail. Each paragraph of the body and the
+     * footer are escaped, then rendered from Markdown: a value filled into a
+     * placeholder can hold neither HTML nor a script.
+     */
+    public function toMailMessage(): MailMessage
+    {
+        $message = (new MailMessage)->subject($this->subject);
+
+        if ($this->replyTo !== null && $this->replyTo !== '') {
+            $message->replyTo($this->replyTo);
+        }
+
+        foreach (preg_split('/\R{2,}/', trim($this->body)) ?: [] as $paragraph) {
+            if (trim($paragraph) !== '') {
+                $message->line(self::markdown($paragraph));
+            }
+        }
+
+        if ($this->actionLabel !== null && $this->actionLabel !== '' && $this->actionUrl !== null && $this->actionUrl !== '') {
+            $message->action($this->actionLabel, $this->actionUrl);
+        }
+
+        if ($this->footer !== null && trim($this->footer) !== '') {
+            $message->salutation(self::markdown($this->footer));
+        }
+
+        return $message;
+    }
+
+    private static function markdown(string $text): HtmlString
+    {
+        return new HtmlString(trim(Str::markdown(e($text), ['html_input' => 'strip', 'allow_unsafe_links' => false])));
     }
 }

@@ -103,4 +103,19 @@ return [
         'mail' => MailContent::class,
     ],
 
+    /*
+    |--------------------------------------------------------------------------
+    | Mail templates
+    |--------------------------------------------------------------------------
+    |
+    | The setting type the overrides of the mail template registry are stored
+    | with. It must map, in the type registry above, to MailContent or to a
+    | subclass of it.
+    |
+    */
+
+    'mail_templates' => [
+        'type' => 'mail',
+    ],
+
 ];

@@ -4,6 +4,7 @@ namespace OiLab\OiLaravelSettings;
 
 use Illuminate\Support\ServiceProvider;
 use OiLab\OiLaravelSettings\Console\Commands\InstallAiSkillCommand;
+use OiLab\OiLaravelSettings\Support\MailTemplateRegistry;
 
 class OiLaravelSettingsServiceProvider extends ServiceProvider
 {
@@ -16,6 +17,9 @@ class OiLaravelSettingsServiceProvider extends ServiceProvider
 
         $this->app->singleton(SettingsManager::class);
         $this->app->alias(SettingsManager::class, 'oi-laravel-settings');
+
+        $this->app->singleton(MailTemplateRegistry::class);
+        $this->app->singleton(MailTemplateManager::class);
     }
 
     public function boot(): void

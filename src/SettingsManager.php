@@ -79,6 +79,26 @@ class SettingsManager
     }
 
     /**
+     * Resolve a setting value from a single scope only, without falling back to
+     * the global layer: returns $default when that scope does not own the key.
+     */
+    public function own(string $key, mixed $default = null, string|int|null|false $scope = self::CURRENT): mixed
+    {
+        $map = $this->map($this->resolveScope($scope));
+
+        return array_key_exists($key, $map) ? $map[$key] : $default;
+    }
+
+    /**
+     * Whether the given (or current) scope owns a value for the key, the global
+     * layer being ignored for a non-null scope.
+     */
+    public function owns(string $key, string|int|null|false $scope = self::CURRENT): bool
+    {
+        return array_key_exists($key, $this->rawMap($this->resolveScope($scope)));
+    }
+
+    /**
      * Create or update a setting and refresh the cached map.
      */
     public function set(
