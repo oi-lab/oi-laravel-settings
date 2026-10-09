@@ -88,3 +88,10 @@ it('lets the given variables win over the globals', function () {
 it('throws on an unknown key', function () {
     MailTemplates::render('MAILS.NOPE');
 })->throws(UnknownMailTemplate::class);
+
+it('turns a content into a notification mail with every value escaped', function () {
+    $message = MailTemplates::render('MAILS.WELCOME', ['firstname' => '<script>x</script> **Lou**'])->toMailMessage();
+
+    expect($message->subject)->toBe('Bienvenue <script>x</script> **Lou**')
+        ->and((string) $message->introLines[0])->toContain('&lt;script&gt;')->toContain('<strong>Lou</strong>')->not->toContain('<script>');
+});
