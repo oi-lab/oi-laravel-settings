@@ -137,3 +137,14 @@ it('discards and refetches a cached map left in a previous (object) format', fun
 
     expect($cached['THEME'])->toBe(['type' => 'string', 'value' => 'dark']);
 });
+
+it('reads a single scope without the global fallback with own() and owns()', function () {
+    $this->manager->set('THEME', 'dark', scope: null);
+    $this->manager->set('THEME', 'light', scope: 'shop-2');
+
+    expect($this->manager->own('THEME', scope: 'shop-2'))->toBe('light')
+        ->and($this->manager->own('THEME', 'none', scope: 'shop-9'))->toBe('none')
+        ->and($this->manager->own('THEME', scope: null))->toBe('dark')
+        ->and($this->manager->owns('THEME', scope: 'shop-2'))->toBeTrue()
+        ->and($this->manager->owns('THEME', scope: 'shop-9'))->toBeFalse();
+});

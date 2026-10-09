@@ -95,6 +95,41 @@ php artisan vendor:publish --tag=oi-laravel-settings-config
 php artisan vendor:publish --tag=oi-laravel-settings-migrations   # optional
 ```
 
+## Editable mail templates
+
+`MailTemplateRegistry` (singleton) is the catalogue of editable mails; the app and
+its packages define theirs while booting. `MailTemplates` (facade over
+`MailTemplateManager`) resolves and edits them, layer by layer: the scope's own
+override → the global override (`scope = null`) → the definition's default.
+
+```php
+use OiLab\OiLaravelSettings\Data\{MailContent, MailTemplateDefinition, TemplateVariable};
+use OiLab\OiLaravelSettings\Facades\MailTemplates;
+use OiLab\OiLaravelSettings\Support\MailTemplateRegistry;
+
+app(MailTemplateRegistry::class)->define(new MailTemplateDefinition(
+    key: 'MAILS.WELCOME',
+    label: 'Bienvenue',
+    default: new MailContent(subject: 'Bienvenue :firstname', body: 'Bonjour :firstname'),
+    variables: [new TemplateVariable('firstname', 'Prénom', 'Camille')],
+    group: 'Comptes',
+    scopeOverridable: true, // false: a single global version
+));
+
+MailTemplates::render('MAILS.WELCOME', ['firstname' => 'Lou'], scope: $team->id); // MailContent
+MailTemplates::source('MAILS.WELCOME', $team->id);   // TemplateSource::Default|Global|Scope
+MailTemplates::save('MAILS.WELCOME', $content, scope: null);
+MailTemplates::reset('MAILS.WELCOME', scope: $team->id);
+MailTemplates::preview('MAILS.WELCOME');             // rendered with the example values
+```
+
+- Always pass the scope explicitly: a queued mail has no authenticated user, so
+  the current scope would skip the recipient's override.
+- Globals `:app_name` and `:app_url` are always available; add more with
+  `MailTemplateRegistry::global(TemplateVariable, Closure)`.
+- `Settings::own()` / `Settings::owns()` read one scope without the global
+  fallback (to tell where a value comes from).
+
 ## Conventions
 
 - Read/write settings through the `Settings` facade, `setting()` helper, or the

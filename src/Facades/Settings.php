@@ -7,6 +7,8 @@ use OiLab\OiLaravelSettings\SettingsManager;
 
 /**
  * @method static mixed get(string $key, mixed $default = null, string|int|null|false $scope = SettingsManager::CURRENT)
+ * @method static mixed own(string $key, mixed $default = null, string|int|null|false $scope = SettingsManager::CURRENT)
+ * @method static bool owns(string $key, string|int|null|false $scope = SettingsManager::CURRENT)
  * @method static bool has(string $key, string|int|null|false $scope = SettingsManager::CURRENT)
  * @method static \OiLab\OiLaravelSettings\Models\Setting set(string $key, mixed $value, ?string $type = null, ?string $label = null, string|int|null|false $scope = SettingsManager::CURRENT)
  * @method static void delete(string $key, string|int|null|false $scope = SettingsManager::CURRENT)
