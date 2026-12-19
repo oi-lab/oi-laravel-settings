@@ -175,8 +175,11 @@ relations or behaviour. See [Custom model](docs/advanced/custom-model.md).
 The package ships an `oilab-laravel-settings` skill. Install it into a host app:
 
 ```bash
-php artisan oi:install-ai-skill
+php artisan oi:skills oilab-laravel-settings --project
 ```
+
+`oi:skills` comes from `oi-lab/oi-laravel-development`, which discovers the skill of
+every installed oi-lab package.
 
 ## Testing
 

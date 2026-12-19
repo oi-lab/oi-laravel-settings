@@ -3,7 +3,6 @@
 namespace OiLab\OiLaravelSettings;
 
 use Illuminate\Support\ServiceProvider;
-use OiLab\OiLaravelSettings\Console\Commands\InstallAiSkillCommand;
 use OiLab\OiLaravelSettings\Support\MailTemplateRegistry;
 
 class OiLaravelSettingsServiceProvider extends ServiceProvider
@@ -27,10 +26,6 @@ class OiLaravelSettingsServiceProvider extends ServiceProvider
         $this->loadMigrationsFrom(__DIR__.'/../database/migrations');
 
         if ($this->app->runningInConsole()) {
-            $this->commands([
-                InstallAiSkillCommand::class,
-            ]);
-
             $this->publishes([
                 __DIR__.'/../config/oi-laravel-settings.php' => config_path('oi-laravel-settings.php'),
             ], 'oi-laravel-settings-config');

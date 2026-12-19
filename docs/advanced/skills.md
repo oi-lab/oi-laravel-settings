@@ -13,8 +13,11 @@ API so tools like Claude Code and Junie can use it correctly.
 ## Install into your app
 
 ```bash
-php artisan oi:install-ai-skill
+php artisan oi:skills oilab-laravel-settings --project
 ```
+
+`oi:skills` comes from `oi-lab/oi-laravel-development`, which discovers the skill of
+every installed oi-lab package.
 
 This copies the skill into your app's `.claude/skills/oilab-laravel-settings/`
 and `.junie/skills/oilab-laravel-settings/` directories and upserts an

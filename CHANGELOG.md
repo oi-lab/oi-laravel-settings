@@ -4,7 +4,15 @@ All notable changes to `oi-lab/oi-laravel-settings` will be documented in this f
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
-## [Unreleased]
+## [1.2.0] - 2026-12-19
+
+### Removed
+
+- `php artisan oi:install-ai-skill` is gone. Many oi-lab packages declared a
+  command of that very name, and Laravel keeps only the last one registered:
+  in an application with several of them, the command installed another
+  package's skill. Install the skill with `php artisan oi:skills oilab-laravel-settings --project`
+  from `oi-lab/oi-laravel-development`, which discovers every oi-lab skill.
 
 ## [1.1.0] - 2026-10-09
 

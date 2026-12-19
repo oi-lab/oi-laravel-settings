@@ -145,5 +145,5 @@ MailTemplates::preview('MAILS.WELCOME');             // rendered with the exampl
 After updating this package, re-install the skill files:
 
 ```bash
-php artisan oi:install-ai-skill
+php artisan oi:skills oilab-laravel-settings --project
 ```
